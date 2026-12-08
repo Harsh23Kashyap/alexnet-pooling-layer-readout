@@ -1,0 +1,9 @@
+{
+ "slug": "alexnet-pooling-layer-readout",
+ "institution": "NYU",
+ "area": "computer vision: layer-wise transfer of convnet features under spatial pooling",
+ "accent": "#6d4c9f",
+ "type_pairing": "Optima headings / Iowan Old Style text / Menlo figures",
+ "archetype": "pooling-grid split: question and the paper layer ladder beside a 6x6 versus 1x1 tile",
+ "signature": "paired layer ladder: one rung per layer, 6x6 and 1x1 dots on a shared accuracy axis"
+}

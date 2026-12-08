@@ -1,0 +1,124 @@
+{
+ "pairs": [
+  {
+   "name": "light text",
+   "fg": "#1d1b20",
+   "bg": "#f7f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light muted",
+   "fg": "#57535e",
+   "bg": "#f7f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light accent text",
+   "fg": "#6d4c9f",
+   "bg": "#f7f6f3",
+   "kind": "text"
+  },
+  {
+   "name": "light text on card",
+   "fg": "#1d1b20",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on card",
+   "fg": "#57535e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on card",
+   "fg": "#6d4c9f",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light 1x1 mark",
+   "fg": "#3a3740",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light paper ring",
+   "fg": "#57535e",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light hairline ui",
+   "fg": "#8a8590",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light pressed button text",
+   "fg": "#ffffff",
+   "bg": "#6d4c9f",
+   "kind": "text"
+  },
+  {
+   "name": "dark text",
+   "fg": "#ece9f0",
+   "bg": "#17161a",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted",
+   "fg": "#b0abb8",
+   "bg": "#17161a",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent text",
+   "fg": "#b8a2e0",
+   "bg": "#17161a",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on card",
+   "fg": "#ece9f0",
+   "bg": "#221f26",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on card",
+   "fg": "#b0abb8",
+   "bg": "#221f26",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on card",
+   "fg": "#b8a2e0",
+   "bg": "#221f26",
+   "kind": "text"
+  },
+  {
+   "name": "dark 1x1 mark",
+   "fg": "#d8d4de",
+   "bg": "#221f26",
+   "kind": "ui"
+  },
+  {
+   "name": "dark paper ring",
+   "fg": "#b0abb8",
+   "bg": "#221f26",
+   "kind": "ui"
+  },
+  {
+   "name": "dark hairline ui",
+   "fg": "#7c7784",
+   "bg": "#221f26",
+   "kind": "ui"
+  },
+  {
+   "name": "dark pressed button text",
+   "fg": "#17161a",
+   "bg": "#b8a2e0",
+   "kind": "text"
+  }
+ ]
+}

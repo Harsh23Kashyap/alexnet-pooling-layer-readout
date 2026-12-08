@@ -1,0 +1,324 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Switching every conv layer from a 6x6 max-pool grid to a 1x1 global max pool changed the conv5 minus conv3 gap by -0.18 points (mean over 5 splits, 95% t interval -1.90 to +1.55), inside the sealed +/- 2 point margin, so the pre-registered rule gives H1.",
+   "display_values": [
+    "6",
+    "1",
+    "-0.18",
+    "5",
+    "-1.90",
+    "+1.55",
+    "2"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/D_mean",
+    "results/extension/run-1/extension.json#/analysis/D_ci95",
+    "results/extension/run-1/extension.json#/analysis/decision",
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The interval half-width is 1.72 points with an SD of 1.39 across splits, under the 2 point precision floor.",
+   "display_values": [
+    "1.72",
+    "1.39",
+    "2"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/D_sd",
+    "results/extension/run-1/extension.json#/analysis/D_ci95",
+    "PROTOCOL.md"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Each split has 101 classes, 3,030 training images and 2,945 test images.",
+   "display_values": [
+    "101",
+    "3,030",
+    "2,945",
+    "30",
+    "50"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/classes",
+    "results/extension/run-1/extension.json#/splits/0/train_images",
+    "results/extension/run-1/extension.json#/splits/0/test_images"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Mean accuracy, 6x6 grid / 1x1 pool: conv1 56.8 / 21.5, conv2 73.4 / 50.3, conv3 79.9 / 67.2, conv4 83.5 / 68.7, conv5 86.0 / 73.1; fc6 84.2, fc7 81.3.",
+   "display_values": [
+    "56.8",
+    "21.5",
+    "73.4",
+    "50.3",
+    "79.9",
+    "67.2",
+    "83.5",
+    "68.7",
+    "86.0",
+    "73.1",
+    "84.2",
+    "81.3"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/mean_acc"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The conv5 minus conv3 gap is 6.1 points under the 6x6 grid and 5.9 points under the 1x1 pool, and the ordering conv1 < conv2 < conv3 < conv4 < conv5 holds in the mean under both.",
+   "display_values": [
+    "6.1",
+    "5.9"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/mean_acc",
+    "results/extension/run-1/extension.json#/analysis/ordering_6x6",
+    "results/extension/run-1/extension.json#/analysis/ordering_1x1"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The drop from 6x6 to 1x1 is 35.3, 23.1, 12.7, 14.8 and 12.8 points for conv1 to conv5 (Spearman of depth against drop -0.7), so shallow layers lose most but conv3 and conv5 lose about the same.",
+   "display_values": [
+    "35.3",
+    "23.1",
+    "12.7",
+    "14.8",
+    "12.8",
+    "-0.7"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/pool_drop_by_layer",
+    "results/extension/run-1/extension.json#/analysis/mechanism_spearman_depth_vs_drop"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Paper Table 7 reports 44.8, 66.2, 72.3, 76.6 and 86.2 for layers 1 to 5 and 85.5 for layer 7.",
+   "display_values": [
+    "44.8",
+    "66.2",
+    "72.3",
+    "76.6",
+    "86.2",
+    "85.5",
+    "7"
+   ],
+   "label": "released-output replay",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "SOURCES.md"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A separately written validator recomputed D as -0.1774 points with the same interval and branch, and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "-0.1774",
+    "8"
+   ],
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "A clean rerun in the same locked environment matched the first run with 0 differences and a D_mean difference of 0.0.",
+   "display_values": [
+    "0",
+    "0.0"
+   ],
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "All 60 of 60 SVM fits finished with no convergence warning.",
+   "display_values": [
+    "60"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/receipts/run-1.json.gz",
+    "results/extension-validation.json"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "fc7 is 4.7 points below conv5 here versus 0.7 points in the paper; this was seen before the seal, so fc6 and fc7 are secondary, and the cause was not tested.",
+   "display_values": [
+    "4.7",
+    "0.7"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/mean_acc",
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Under the 6x6 grid conv1 is 12.0 points above the paper's value.",
+   "display_values": [
+    "12.0"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/analysis/mean_acc",
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The first run took 2,657.9 s on a shared machine, so the timing is not a clean measurement.",
+   "display_values": [
+    "2,657.9",
+    "15"
+   ],
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/extension.json#/total_seconds"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The stand-in model is torchvision AlexNet IMAGENET1K_V1 (64 filters 11x11 stride 4 in layer 1, versus the paper's 96 filters 7x7 stride 2), with C = 1.0, shorter side 256 and center crop 224 fixed in advance.",
+   "display_values": [
+    "1",
+    "64",
+    "11",
+    "4",
+    "96",
+    "7",
+    "2",
+    "1.0",
+    "256",
+    "224"
+   ],
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "BASELINE_FIDELITY.md"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Unrun: Caltech-256, the 15 per class setting, the softmax rows of Table 7, other poolings and other values of C.",
+   "display_values": [
+    "256",
+    "15",
+    "7"
+   ],
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ]
+  }
+ ],
+ "layers": [
+  {
+   "layer": "conv1",
+   "grid6": "56.8",
+   "grid1": "21.5",
+   "drop": "35.3",
+   "paper": "44.8",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C6",
+    "C12"
+   ]
+  },
+  {
+   "layer": "conv2",
+   "grid6": "73.4",
+   "grid1": "50.3",
+   "drop": "23.1",
+   "paper": "66.2",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C6"
+   ]
+  },
+  {
+   "layer": "conv3",
+   "grid6": "79.9",
+   "grid1": "67.2",
+   "drop": "12.7",
+   "paper": "72.3",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C6"
+   ]
+  },
+  {
+   "layer": "conv4",
+   "grid6": "83.5",
+   "grid1": "68.7",
+   "drop": "14.8",
+   "paper": "76.6",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C6"
+   ]
+  },
+  {
+   "layer": "conv5",
+   "grid6": "86.0",
+   "grid1": "73.1",
+   "drop": "12.8",
+   "paper": "86.2",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C6"
+   ]
+  },
+  {
+   "layer": "fc6",
+   "grid6": "84.2",
+   "grid1": null,
+   "drop": null,
+   "paper": null,
+   "claim_ids": [
+    "C4",
+    "C7"
+   ]
+  },
+  {
+   "layer": "fc7",
+   "grid6": "81.3",
+   "grid1": null,
+   "drop": null,
+   "paper": "85.5",
+   "claim_ids": [
+    "C4",
+    "C7",
+    "C11"
+   ]
+  }
+ ],
+ "decision": "H1 supported: gap change within +/- 2 points (equivalent)",
+ "data_sha256": "a91f3013bd12e9520dfc767d9e5d6794c50047c6d8cf73bb2f585e22d3d4e403"
+}

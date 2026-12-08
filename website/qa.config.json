@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["zfnet-layer-readout-prefs"],
+  "steps": [
+    {"name": "inspect conv1", "actions": [{"select": ["#pick-a", "conv1"]}], "expect": [{"text": ["#compare", "Inspected: conv1"]}, {"text": ["#compare", "35\\.3 points"]}, {"text": ["#evidence", "C12"]}]},
+    {"name": "compare with fc7", "actions": [{"select": ["#pick-b", "fc7"]}], "expect": [{"text": ["#compare", "Compared: fc7"]}, {"text": ["#compare", "85\\.5%"]}, {"text": ["#evidence", "C11"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(4) summary"}], "expect": [{"visible": "details:nth-of-type(4) li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"before": [{"select": ["#pick-a", "conv3"]}, {"select": ["#pick-b", "conv5"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

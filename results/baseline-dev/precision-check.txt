@@ -1,0 +1,5 @@
+classes=101 test_images=1692 gap_conv5_minus_conv3_dev=6.14 pts
+bootstrap SE of gap over classes (20 test/class) = 1.10 pts; scaled to 50 test/class = 0.70 pts
+implied SD(D) across splits ~ 0.99 pts; 95% t(4) half-width at 5 splits ~ 1.23 pts (floor 2.00)
+ordering conv1<...<conv5: True
+total_seconds 152.0 extract_seconds 48.1

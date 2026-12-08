@@ -1,0 +1,38 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from uv.lock, no rebuild); PYTHONDONTWRITEBYTECODE=1 and python -B",
+ "commands": [
+  "cd ../../toolkit && PYTHONDONTWRITEBYTECODE=1 python3 -B -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python -B ./scripts/receipt_wrap.py ./results/rerun/receipts/run-1.json.gz 5400 ./environment/.venv/bin/python -B ./scripts/run_extension.py ./results/rerun/run-1"
+ ],
+ "compared": [
+  "classes",
+  "grids",
+  "svm_C",
+  "splits[].seed",
+  "splits[].train_images",
+  "splits[].test_images",
+  "analysis.D_mean",
+  "analysis.decision"
+ ],
+ "reported_not_gated": {
+  "max_abs_accuracy_difference": 0.0,
+  "D_mean_abs_difference": 0.0,
+  "exact_match_all_accuracies": true
+ },
+ "excluded_fields": [
+  "total_seconds",
+  "progress extract seconds",
+  "started.txt"
+ ],
+ "tolerances": {
+  "analysis.D_mean": 0.005,
+  "analysis.decision": "same branch",
+  "counts and seeds": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "outputs": [
+  "results/rerun/run-1/extension.json",
+  "results/rerun/receipts/run-1.json.gz"
+ ]
+}

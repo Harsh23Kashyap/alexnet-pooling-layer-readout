@@ -1,0 +1,247 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/run-1/extension.json": "cb8c7de5194a450b3d014378f1eef3fb1bdd337a6e303503d8e01f8417888e93",
+  "results/extension/run-1/progress.jsonl": "050fa71103715dd45336a31827de94796a5ecb7ca48f32cac7ba2b66e9edaca8",
+  "results/extension/receipts/run-1.json.gz": "a9983aba2c61b8999205ceef6e85f279c207ee8739330a7f6907470e59b71578",
+  "PROTOCOL.md": "a64fee4efd2d330ed9ee937361c8a0ec3d4df4d1d05f8a0d175db46bb6328abe"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "dataset has 101 classes and 8,677 images",
+   "ok": true,
+   "detail": "101 classes, 8677 images"
+  },
+  {
+   "name": "every class has more than 30 images",
+   "ok": true,
+   "detail": "min 31"
+  },
+  {
+   "name": "classes field equals dataset class count",
+   "ok": true,
+   "detail": "101"
+  },
+  {
+   "name": "grids are 6 and 1",
+   "ok": true,
+   "detail": "[6, 1]"
+  },
+  {
+   "name": "svm_C is 1.0",
+   "ok": true,
+   "detail": "1.0"
+  },
+  {
+   "name": "splits are seeds 0 to 4 in order",
+   "ok": true,
+   "detail": "[0, 1, 2, 3, 4]"
+  },
+  {
+   "name": "each split has the 12 protocol feature sets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "each split has 30 x 101 = 3,030 training images",
+   "ok": true,
+   "detail": "[3030, 3030, 3030, 3030, 3030]"
+  },
+  {
+   "name": "each split has 2945 test images (sum over classes of min(50, n - 30))",
+   "ok": true,
+   "detail": "[2945, 2945, 2945, 2945, 2945]"
+  },
+  {
+   "name": "train and test do not overlap in count (train + test <= images)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all accuracies lie in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n_splits is 5",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D per split recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "D mean recomputed",
+   "ok": true,
+   "detail": "recomputed -0.1774 points"
+  },
+  {
+   "name": "D sd recomputed",
+   "ok": true,
+   "detail": "1.3892 points"
+  },
+  {
+   "name": "D 95% t(4) interval recomputed",
+   "ok": true,
+   "detail": "[-1.9024, 1.5475] points"
+  },
+  {
+   "name": "decision branch matches the sealed rule",
+   "ok": true,
+   "detail": "recomputed H1, reported H1 supported: gap change within +/- 2 points (equivalent)"
+  },
+  {
+   "name": "mean accuracy of all 12 feature sets recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pool drop by layer recomputed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ordering flags recomputed",
+   "ok": true,
+   "detail": "6x6 True, 1x1 True"
+  },
+  {
+   "name": "Spearman depth vs drop recomputed",
+   "ok": true,
+   "detail": "-0.7000"
+  },
+  {
+   "name": "progress.jsonl has 1 extract record and 60 accuracy records",
+   "ok": true,
+   "detail": "61"
+  },
+  {
+   "name": "extract record covers every image",
+   "ok": true,
+   "detail": "{'step': 'extract', 'images': 8677, 'seconds': 101.0}"
+  },
+  {
+   "name": "progress records in sealed order (seed, then feature)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every progress accuracy equals extension.json bit for bit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Caltech-101 zip sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "331234750fc7f77520e50d9565e8b6907b03565e30320da1401130db08c61f91"
+  },
+  {
+   "name": "AlexNet safetensors sha256 equals PROTOCOL.md",
+   "ok": true,
+   "detail": "7372cbb9161c5253fcb272a1839229e282f2533e540449fb2907ee32d9ef3279"
+  },
+  {
+   "name": "all 7 sealed files match freeze.json",
+   "ok": true,
+   "detail": "none changed"
+  },
+  {
+   "name": "receipt exit code 0, not timed out",
+   "ok": true,
+   "detail": "returncode 0"
+  },
+  {
+   "name": "no ConvergenceWarning in receipt stderr (60 of 60 fits converged)",
+   "ok": true,
+   "detail": "stderr 0 chars"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two splits",
+   "rejected": true,
+   "failed_checks": [
+    "splits are seeds 0 to 4 in order"
+   ]
+  },
+  {
+   "name": "change one score by 1 point (seed 2 conv5@1)",
+   "rejected": true,
+   "failed_checks": [
+    "D per split recomputed",
+    "D mean recomputed",
+    "D sd recomputed",
+    "D 95% t(4) interval recomputed",
+    "mean accuracy of all 12 feature sets recomputed",
+    "pool drop by layer recomputed",
+    "Spearman depth vs drop recomputed",
+    "every progress accuracy equals extension.json bit for bit"
+   ]
+  },
+  {
+   "name": "drop one test image from seed 0",
+   "rejected": true,
+   "failed_checks": [
+    "each split has 2945 test images (sum over classes of min(50, n - 30))"
+   ]
+  },
+  {
+   "name": "remove split seed 4",
+   "rejected": true,
+   "failed_checks": [
+    "splits are seeds 0 to 4 in order"
+   ]
+  },
+  {
+   "name": "flip labels conv3@1 and conv5@1 in seed 3",
+   "rejected": true,
+   "failed_checks": [
+    "D per split recomputed",
+    "D mean recomputed",
+    "D sd recomputed",
+    "D 95% t(4) interval recomputed",
+    "decision branch matches the sealed rule",
+    "mean accuracy of all 12 feature sets recomputed",
+    "pool drop by layer recomputed",
+    "every progress accuracy equals extension.json bit for bit"
+   ]
+  },
+  {
+   "name": "change reported D mean by 0.1 point",
+   "rejected": true,
+   "failed_checks": [
+    "D mean recomputed"
+   ]
+  },
+  {
+   "name": "change reported decision",
+   "rejected": true,
+   "failed_checks": [
+    "decision branch matches the sealed rule"
+   ]
+  },
+  {
+   "name": "reorder progress.jsonl records",
+   "rejected": true,
+   "failed_checks": [
+    "progress records in sealed order (seed, then feature)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.001774478205250185,
+  "primary_endpoint_points": -0.1774,
+  "D_ci95_points": [
+   -1.9024,
+   1.5475
+  ],
+  "D_sd_points": 1.3892,
+  "decision_branch": "H1",
+  "spearman_depth_vs_drop": -0.7,
+  "test_images_per_split": 2945
+ }
+}

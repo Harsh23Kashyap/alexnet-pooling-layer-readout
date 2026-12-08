@@ -1,0 +1,81 @@
+{
+ "paper": {
+  "title": "Visualizing and Understanding Convolutional Networks",
+  "version": "arXiv 1311.2901v3",
+  "url": "https://arxiv.org/pdf/1311.2901v3",
+  "pdf_sha256": "f85b442009c4378aebce5f7e70a39ef5bbd5d595b36643e261c83c44534e00c0"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "1.1 Related Work",
+  "2 Approach",
+  "2.1 Visualization with a Deconvnet",
+  "3 Training Details",
+  "4.2 Occlusion Sensitivity",
+  "4.3 Correspondence Analysis",
+  "5.1 ImageNet 2012",
+  "5.2 Feature Generalization",
+  "5.3 Feature Analysis",
+  "6 Discussion"
+ ],
+ "pages_total": 11,
+ "pages_read": 8,
+ "pages_skimmed": 3,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  9,
+  10,
+  6
+ ],
+ "pages_skimmed_list": [
+  4,
+  7,
+  11
+ ],
+ "figures_total": 9,
+ "tables_total": 7,
+ "figures_inspected": [
+  "Figure 3 caption (architecture)",
+  "Figure 7 caption",
+  "Figure 9 (text extraction of axes and legend)",
+  "Table 1",
+  "Table 2",
+  "Table 3",
+  "Table 4",
+  "Table 5",
+  "Table 6",
+  "Table 7"
+ ],
+ "code": {
+  "repo": "https://github.com/pytorch/vision",
+  "commit": "4174d08e42fb04453a373a1208bb086913347adf",
+  "license": "BSD-3-Clause",
+  "files_read": [
+   {
+    "path": "torchvision/models/alexnet.py",
+    "lines": 119
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "pages 4, 7 (Figures 2, 6, 7 images)",
+   "reason": "qualitative deconvnet visualizations, not the reproduced result; captions read"
+  },
+  {
+   "path": "page 11",
+   "reason": "references only"
+  }
+ ],
+ "open_questions": [
+  "How were layer 1 to 4 feature maps pooled or flattened before the linear SVM in Table 7? The paper does not say.",
+  "Which SVM regularization constant was used for Table 7? Not stated.",
+  "Table 7 has no SVM(6) row; why layer 6 was skipped is not stated."
+ ]
+}

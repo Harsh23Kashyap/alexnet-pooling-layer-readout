@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/zfnet-layer-comparison-conv3-conv5.json"
+exit 0
+export check PASS
+

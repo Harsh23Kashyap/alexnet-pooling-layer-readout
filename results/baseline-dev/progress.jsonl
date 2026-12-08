@@ -1,0 +1,8 @@
+{"step": "extract", "images": 4722, "seconds": 48.1}
+{"layer": "conv1", "dim": 2304, "mean_per_class_acc": 0.5681119981916198, "svm_seconds": 13.6}
+{"layer": "conv2", "dim": 6912, "mean_per_class_acc": 0.7461727576918548, "svm_seconds": 26.1}
+{"layer": "conv3", "dim": 13824, "mean_per_class_acc": 0.8079956081036608, "svm_seconds": 28.4}
+{"layer": "conv4", "dim": 9216, "mean_per_class_acc": 0.82953450143776, "svm_seconds": 19.1}
+{"layer": "conv5", "dim": 9216, "mean_per_class_acc": 0.869425311785763, "svm_seconds": 10.5}
+{"layer": "fc6", "dim": 4096, "mean_per_class_acc": 0.8488797605647682, "svm_seconds": 4.1}
+{"layer": "fc7", "dim": 4096, "mean_per_class_acc": 0.8208365168500655, "svm_seconds": 2.1}
